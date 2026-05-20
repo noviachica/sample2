@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KFTC 민원 분석 대시보드 v2</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Korea Fair Trade Commission</p>
+          <h1>KFTC 민원 데이터 지능형 분석 대시보드</h1>
+        </div>
+        <div class="status-pill">
+          <i data-lucide="shield-check"></i>
+          <span id="dataStatus">complaints.csv 로딩 중</span>
+        </div>
+      </header>
+
+      <section class="upload-panel" id="dropZone">
+        <div class="upload-icon"><i data-lucide="upload-cloud"></i></div>
+        <div>
+          <h2>CSV 파일 업로드</h2>
+          <p>화면에 파일을 끌어다 놓거나 선택하면 즉시 KPI, 차트, 인사이트가 갱신됩니다.</p>
+        </div>
+        <label class="upload-button" for="fileInput">
+          <i data-lucide="folder-open"></i>
+          파일 선택
+        </label>
+        <input id="fileInput" type="file" accept=".csv,text/csv" />
+      </section>
+
+      <section class="kpi-grid" aria-label="핵심 지표">
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span>전체 민원</span>
+            <i data-lucide="files"></i>
+          </div>
+          <strong id="totalComplaints">-</strong>
+          <small id="totalMom">전월 대비 -</small>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span>처리지연율</span>
+            <i data-lucide="alarm-clock"></i>
+          </div>
+          <strong id="delayRate">-</strong>
+          <small id="delayRisk">30일 초과 기준</small>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span>평균 처리기간</span>
+            <i data-lucide="timer"></i>
+          </div>
+          <strong id="avgDays">-</strong>
+          <small id="avgDaysMom">전월 대비 -</small>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span>평균 만족도</span>
+            <i data-lucide="smile"></i>
+          </div>
+          <strong id="avgSatisfaction">-</strong>
+          <small id="satisfactionNote">평가 데이터 기준</small>
+        </article>
+      </section>
+
+      <section class="mid-grid">
+        <article class="insight-panel">
+          <div class="section-title">
+            <i data-lucide="sparkles"></i>
+            <h2>인사이트 요약</h2>
+          </div>
+          <ul id="insightList"></ul>
+        </article>
+        <article class="chart-panel">
+          <div class="section-title">
+            <i data-lucide="activity"></i>
+            <h2>월별 접수 & 지연 추이</h2>
+          </div>
+          <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="chart-panel heatmap-panel">
+          <div class="section-title">
+            <i data-lucide="grid-3x3"></i>
+            <h2>산업 x 유형 집중도</h2>
+          </div>
+          <div id="heatmap" class="heatmap"></div>
+        </article>
+        <article class="chart-panel">
+          <div class="section-title">
+            <i data-lucide="map-pinned"></i>
+            <h2>지역별 분포</h2>
+          </div>
+          <div id="regionBars" class="region-bars"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
